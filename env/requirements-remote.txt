@@ -1,0 +1,16 @@
+# Remote (Linux, 2 x H100). torch is installed first from the CUDA wheel index by setup_remote.sh (see below), then these with --no-deps
+# where a resolve would replace it. Versions are the ones the tests ran against locally on 2026-12-07.
+transformers==5.5.4
+tokenizers==0.22.2
+safetensors==0.7.0
+datasets==4.4.1
+accelerate==1.15.0
+lm_eval==0.4.13
+nvidia-ml-py
+pyyaml
+numpy
+scipy
+pandas
+matplotlib
+pytest
+huggingface_hub

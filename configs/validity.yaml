@@ -1,0 +1,55 @@
+# Validity matrix (SPEC section 6): which arm exists at which stage, with which evals and paths.
+# `static` evals (size, sparsity, ops, kvbytes, layererr, decon, noise, parity) may be attached to any
+# existing arm/stage listed under the arm's `static` list.
+# Accuracy path: k0 for 16-bit arms (p, psft, e), k1 (fake-quant evaluation model) for ternary arms.
+not_at_1p7b: [b1]          # B1 runs at 0.6B only (SPEC section 4)
+arms:
+  p:
+    stages: [base]
+    evals: {base: [wt2, c4, hellaswag, arc-e, piqa, winogrande, lambada, mmlu, mem, ttft, decode, prefill, energy, loadtime]}
+    static: [size, kvbytes, noise, decon]
+    paths: {accuracy: [k0], efficiency: [k0], static: [k0]}
+  psft:
+    stages: [final]
+    evals: {final: [mnli-m, mnli-mm]}
+    static: [size, noise]
+    paths: {accuracy: [k0], efficiency: [k0], static: [k0]}
+  b1:
+    stages: [final]
+    evals: {final: [mnli-m, mnli-mm]}
+    static: [size, sparsity, noise]
+    paths: {accuracy: [k1], efficiency: [k1], static: [k1]}
+  b2:
+    stages: [s2, final]
+    evals:
+      s2: [wt2, c4, hellaswag, arc-e, piqa, winogrande, lambada, mmlu]
+      final: [mnli-m, mnli-mm, wt2, c4, hellaswag, arc-e, piqa, winogrande, lambada, mmlu, mem, ttft, decode, prefill, energy, loadtime]
+    static: [size, sparsity, ops, kvbytes, noise, parity]
+    paths: {accuracy: [k1], efficiency: [k1, k2, k3], static: [k1, k2, k3]}
+  e:
+    stages: [s2, final]
+    evals:
+      s2: [wt2, c4, hellaswag, arc-e, piqa, winogrande, lambada, mmlu]
+      final: [mnli-m, mnli-mm, wt2, c4, hellaswag, arc-e, piqa, winogrande, lambada, mmlu]
+    static: [size, noise]
+    paths: {accuracy: [k0], efficiency: [k0], static: [k0]}
+  ptq0-p:
+    stages: [ptq]
+    evals: {ptq: [wt2, c4, hellaswag, arc-e, piqa, winogrande, lambada, mmlu, mem, ttft, decode, prefill, energy, loadtime]}
+    static: [size, sparsity, layererr, noise, parity]
+    paths: {accuracy: [k1], efficiency: [k1, k2, k3], static: [k1, k2, k3]}
+  ptq1-p:
+    stages: [ptq]
+    evals: {ptq: [wt2, c4, hellaswag, arc-e, piqa, winogrande, lambada, mmlu]}
+    static: [size, sparsity, layererr]
+    paths: {accuracy: [k1], efficiency: [k1], static: [k1]}
+  ptq0-psft:
+    stages: [ptq]
+    evals: {ptq: [mnli-m, mnli-mm]}
+    static: [size, sparsity, layererr]
+    paths: {accuracy: [k1], efficiency: [k1], static: [k1]}
+  ptq1-psft:
+    stages: [ptq]
+    evals: {ptq: [mnli-m, mnli-mm]}
+    static: [size, sparsity, layererr]
+    paths: {accuracy: [k1], efficiency: [k1], static: [k1]}

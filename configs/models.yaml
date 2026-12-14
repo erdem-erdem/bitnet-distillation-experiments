@@ -1,0 +1,34 @@
+# Pins (P1.7) and the dimensions read from config.json on 2026-12-07 (P1.11); nothing here is recalled.
+# Base or post-trained: the paper says "pre-trained full-precision LLMs" (p.4) and does not name the Qwen3 variant; we use the -Base
+# checkpoints (open question O-2, default = base; the paper's own footnote points to a base model for Qwen2.5 and a -pt model for Gemma).
+q3-0p6b:
+  repo: Qwen/Qwen3-0.6B-Base
+  revision: da87bfb608c14b7cf20ba1ce41287e8de496c0cd
+  hidden_size: 1024
+  intermediate_size: 3072
+  num_hidden_layers: 28
+  num_attention_heads: 16
+  num_key_value_heads: 8
+  head_dim: 128
+  vocab_size: 151936
+  tie_word_embeddings: true
+  rms_norm_eps: 1.0e-06
+q3-1p7b:
+  repo: Qwen/Qwen3-1.7B-Base
+  revision: ea980cb0a6c2ae4b936e82123acc929f1cec04c1
+  hidden_size: 2048
+  intermediate_size: 6144
+  num_hidden_layers: 28
+  num_attention_heads: 16
+  num_key_value_heads: 8
+  head_dim: 128
+  vocab_size: 151936
+  tie_word_embeddings: true
+  rms_norm_eps: 1.0e-06
+datasets:
+  glue: {repo: nyu-mll/glue, revision: bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c, use: "mnli: train, validation_matched, validation_mismatched"}
+  fineweb_edu: {repo: HuggingFaceFW/fineweb-edu, revision: 87f09149ef4734204d70ed1d046ddc9ca3f2b8f9, use: "Stage-2 text (config sample-10BT)"}
+  wikitext: {repo: Salesforce/wikitext, revision: b08601e04326c79dfdd32d625aee71d232d685c3, use: "wikitext-2-raw-v1 test"}
+  c4: {repo: allenai/c4, revision: 1588ec454efa1a09f29cd18ddd04fe05fc8653a2, use: "en validation shard for the eval windows; en train shard (different file) for PTQ calibration"}
+llama_cpp_fork: {repo: Eddie-Wang1120/llama.cpp, note: "BitNet submodule; pin the commit recorded in docs/BITNET_REPO_AUDIT.md when the fork is built"}
+bitnet_reference_commit: 0b341e582afbf9e1011f24744b554c96a3477eb5

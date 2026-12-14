@@ -1,0 +1,107 @@
+{
+ "model": "q3-0p6b",
+ "tokenizer_vocab": 151669,
+ "windows": {
+  "wt2": [
+   584,
+   512
+  ],
+  "c4": [
+   541,
+   512
+  ],
+  "window": 512
+ },
+ "mnli": {
+  "validation_matched": {
+   "n": 9815,
+   "truncated": 0,
+   "mean_len": 58.306265919510956,
+   "max_len": 248
+  },
+  "validation_mismatched": {
+   "n": 9832,
+   "truncated": 0,
+   "mean_len": 59.996236777868184,
+   "max_len": 227
+  }
+ },
+ "stage2": {
+  "file": "stage2_tokens.bin",
+  "tokens": 500364118,
+  "sha256": "05dd10bfde2a920458e5eea22454404d7951ccea1c42370fde67489c5a243755",
+  "documents_seen": 487424,
+  "documents_dropped": 547,
+  "dataset": "HuggingFaceFW/fineweb-edu",
+  "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+  "config": "sample-10BT",
+  "decontamination": {
+   "mnli-m": {
+    "items": 9815,
+    "hit": 4,
+    "rate": 0.0004075394803871625,
+    "unscanned_too_short": 244
+   },
+   "mnli-mm": {
+    "items": 9832,
+    "hit": 10,
+    "rate": 0.0010170870626525631,
+    "unscanned_too_short": 158
+   },
+   "wt2": {
+    "items": 2891,
+    "hit": 67,
+    "rate": 0.023175371843652714,
+    "unscanned_too_short": 960
+   },
+   "c4": {
+    "items": 600,
+    "hit": 13,
+    "rate": 0.021666666666666667,
+    "unscanned_too_short": 0
+   },
+   "hellaswag": {
+    "items": 10042,
+    "hit": 13,
+    "rate": 0.0012945628360884285,
+    "unscanned_too_short": 0
+   },
+   "arc-e": {
+    "items": 2376,
+    "hit": 3,
+    "rate": 0.0012626262626262627,
+    "unscanned_too_short": 5
+   },
+   "piqa": {
+    "items": 1838,
+    "hit": 2,
+    "rate": 0.001088139281828074,
+    "unscanned_too_short": 35
+   },
+   "winogrande": {
+    "items": 1267,
+    "hit": 0,
+    "rate": 0.0,
+    "unscanned_too_short": 0
+   },
+   "lambada": {
+    "items": 5153,
+    "hit": 0,
+    "rate": 0.0,
+    "unscanned_too_short": 0
+   },
+   "mmlu": {
+    "items": 14042,
+    "hit": 163,
+    "rate": 0.011608033043725966,
+    "unscanned_too_short": 0
+   }
+  },
+  "scan": "13-gram + containment, documents with any hit dropped"
+ },
+ "files": {
+  "windows/c4.npy": "f20609b3ed76fa606081c919569bec27dca2ad88beeeabcec11e49c51508db67",
+  "windows/wt2.npy": "06b510a8935242d9e02e688866e0b7f36809798d2f7fff861b022886982ccfc0",
+  "stage2/stage2_tokens.bin": "05dd10bfde2a920458e5eea22454404d7951ccea1c42370fde67489c5a243755"
+ }
+}

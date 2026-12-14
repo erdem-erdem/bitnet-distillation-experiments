@@ -1,0 +1,16 @@
+[project]
+name = "ternary-conversion"
+version = "0.0.1"
+description = "Ternary (1.58-bit) conversion of Qwen3 following BitNet Distillation: code, tests and measurement harness"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider -m 'not net and not remote'"
+markers = [
+    "net: needs network access or dataset downloads",
+    "remote: needs the remote machine (GPU stack)",
+]
+
+[tool.ruff]
+line-length = 100

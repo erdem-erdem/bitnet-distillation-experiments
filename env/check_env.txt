@@ -1,0 +1,59 @@
+python                             3.12.3
+torch / cuda                       2.5.1+cu121 / 12.1
+transformers                       5.5.4
+lm_eval                            0.4.13
+cuda available                     True  [ok]
+cards                              2  [ok]
+card 0                             NVIDIA H100 80GB HBM3  85.0 GB  sm90  [ok]
+card 1                             NVIDIA H100 80GB HBM3  85.0 GB  sm90  [ok]
+nvml                               ok  [ok]
+driver                             580.173.02
+power_limit_w                      700.0
+max_sm_clock_mhz                   1980
+topology:
+	[4mGPU0	GPU1	NIC0	NIC1	NIC2	NIC3	NIC4	NIC5	NIC6	NIC7	NIC8	NIC9	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	NV18	PXB	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS	0-55,112-167	0		N/A
+GPU1	NV18	 X 	NODE	PXB	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS	0-55,112-167	0		N/A
+NIC0	PXB	NODE	 X 	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC1	NODE	PXB	NODE	 X 	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC2	NODE	NODE	NODE	NODE	 X 	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC3	NODE	NODE	NODE	NODE	NODE	 X 	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC4	SYS	SYS	SYS	SYS	SYS	SYS	 X 	NODE	NODE	NODE	NODE	NODE				
+NIC5	SYS	SYS	SYS	SYS	SYS	SYS	NODE	 X 	NODE	NODE	NODE	NODE				
+NIC6	SYS	SYS	SYS	SYS	SYS	SYS	NODE	NODE	 X 	NODE	NODE	NODE				
+NIC7	SYS	SYS	SYS	SYS	SYS	SYS	NODE	NODE	NODE	 X 	NODE	NODE				
+NIC8	SYS	SYS	SYS	SYS	SYS	SYS	NODE	NODE	NODE	NODE	 X 	PIX				
+NIC9	SYS	SYS	SYS	SYS	SYS	SYS	NODE	NODE	NODE	NODE	PIX	 X 				
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+
+NIC Legend:
+
+  NIC0: ibp24s0
+  NIC1: ibp64s0
+  NIC2: ibp79s0
+  NIC3: ibp94s0
+  NIC4: ibp154s0
+  NIC5: ibp192s0
+  NIC6: ibp206s0
+  NIC7: ibp220s0
+  NIC8: ibp170s0f1
+  NIC9: rocep170s0f0
+
+
+energy counter                     available  [ok]
+bf16 matmul                        True  [ok]
+quantiser cpu == gpu (weights)     False
+K1 == K2 on the GPU (tiny model)   True  [ok]
+free disk (GB)                     26177  [ok]
+hub reachable, 0.6B-Base sha       da87bfb608c1  [ok]
+
+result: all hard checks passed

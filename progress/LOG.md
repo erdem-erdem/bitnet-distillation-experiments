@@ -1,0 +1,29 @@
+# LOG (append-only, newest at the bottom)
+
+Format: `- YYYY-MM-DD HH:MM  text`. Add entries with `python scripts/progress.py --log "text"`.
+Record: what was built, what was verified (and how), what deviated, and anything the user should know.
+
+- 2026-12-07 18:50  P0.1 understanding check. Arms: P parent; P-SFT parent fine-tuned (teacher); B1 naive ternary QAT from P (no SubLN, no Stage 2, CE only); B2 BitDistill (SubLN + ternary + reduced Stage 2 + CE/KD/attention-relation Stage 3); E control = B2 with quantisation off, same SubLN, same Stage-2 tokens, same distillation, so it is not a no-op (SubLN divides by data-dependent RMS) and it isolates W1.58A8 from extra training; PTQ-0/PTQ-1 round the parent without training. A headline number is an accuracy or perplexity from the remote k1 fake-quant evaluation after k1-vs-k2 parity; efficiency numbers carry their own kernel path (k2 is an upper bound). The uncertainty statement: one seed, the bootstrap covers evaluation-item noise only; 'in this run', never 'significant' for a seed-level gap.
+- 2026-12-07 18:50  Built and tested locally: common (run keys, validity matrix), quant (reference-exact), model (SubLN, conversion, export), pack (2-bit, 5-trit, K2 packed model, size), train (losses = Algorithm 1 transcription, Stage 2 with chunked LM loss, Stage 3 label-token MNLI, resume, DDP), ptq (PTQ-0, PTQ-1, independent PTQ-0), eval (MNLI, windows, zero-shot wrapper, decontamination), stats (paired bootstrap, labels, blinding), bench (parity, timing, NVML), exp (run, measure, pilot, export, build_inputs, verify_results), remote (bundle, setup, check_env, pull). 90+ tests pass incl. a tiny end-to-end chain and 1-vs-2 process gloo agreement. Real-model local checks on Qwen3-0.6B-Base: size ratios, K1==K2 bit-identical, P and PTQ-0 evals (DM-6, DM-8).
+- 2026-12-07 19:27  Both code reviews saved unedited and triaged (DM-9, DM-11); 97 tests pass, hygiene scan clean, bundle built (94 files, 0.13 MB). Open: budget risk DM-12 (Stage 3 step-bound), recipe proposals O-6/O-7, relation temperature, Windows toolchain O-5 (K3), full Stage-2 list build, remote steps P6.
+- 2026-12-08 10:25  DM-13: recommended settings adopted (relation temperature 5.0, 2 epochs, recipe sources decided); ledger.py for the 15 GPU-hour budget; REMOTE_AGENT_PROMPT.md for the H100 box agent; stage-2 stale-scan result diagnosed (old code), full 0.5B build started locally
+- 2026-12-08 09:44  remote setup_remote.sh: all hard checks passed, 2x H100 80GB HBM3 NV18, K1==K2 True, 0.0 GPU-h
+- 2026-12-08 09:51  pytest -q: 100 passed, 1 failed (tests/test_bench.py::test_weight_identity_and_logit_parity_k1_k2, CPU mean_kl=5.33e-9); stopped per rule, see reports/remote_issue_1.md, 0.0 GPU-h
+- 2026-12-08 10:29  diagnostic: CPU test_bench max_abs_logit_diff=0.0 (mean_kl=5.33e-9 is fp32 self-KL noise); deleted stale data/ and started Stage-2 build_inputs in background (nohup), 0.0 GPU-h
+- 2026-12-08 10:37  Gate G2 pipeline checks passed: ptq0-p ok, parity pass=true weight_identity=true max_abs_logit_diff=0.0, size ratio_whole_2bit=2.827 ratio_ternary_layers_2bit=8.000, lossmag n=256 ok, nccl world=2 allreduce_ms_1200MB=3.65ms; 0.128 GPU-h used
+- 2026-12-08 10:51  Throughput pilot (6 lines) passed with 0 OOMs: 0.6B s2 1c=21.2k tok/s (45.5GB), 2c=41.4k tok/s (1.95x scaling, 47.9GB), s3=3.39 steps/s (16.5GB); 1.7B s2=11.9k tok/s (60.0GB), s3=1.56 steps/s (38.7GB); eff --small ok; total 0.265 GPU-h used
+- 2026-12-08 11:08  build_inputs finished (36m55s CPU, 0.0 GPU-h): tokens=500364118, sha256=05dd10bf...55 (exact match), docs_seen=487424, docs_dropped=547
+- 2026-12-08 11:11  User approved Inputs Gate and Gate G3 (Freeze): SCENARIOS sha256=f9275f6f...d, budget=24 GPU-h (12h wall), T2=300M, 1.7B P-SFT recovered; starting main runs
+- 2026-12-08 12:12  train-0p6b-psft finished (rc 0, 0.966 GPU-h; total used 1.231 GPU-h)
+- 2026-12-08 12:22  0.6B P-SFT MNLI-m=87.58% MNLI-mm=87.86%; 0.6B ptq1-p, ptq0-psft, ptq1-psft + PTQ MNLI evals done (total used 1.39 GPU-h)
+- 2026-12-08 12:35  train-0p6b-b1 finished (rc 0, 1.359 GPU-h; total used 2.74 GPU-h)
+- 2026-12-08 12:43  eval-0p6b-b1-mnli, noise-0p6b-ptq0-p, eval-0p6b-p-general done (total used 3.15 GPU-h); launching 2-card DDP Stage-2 B2 (300M tokens)
+- 2026-12-08 14:47  train-0p6b-s2-b2 finished (rc 0, 4.120 GPU-h; total used 7.27 GPU-h); launching 2-card DDP Stage-2 E (300M tokens)
+- 2026-12-08 16:34  train-0p6b-s2-e finished (rc 0, 3.556 GPU-h; total used 10.83 GPU-h); launching Stage-3 B2 (GPU 0) and E (GPU 1) in parallel
+- 2026-12-08 17:59  train-0p6b-s3-e finished (rc 0, 1.403 GPU-h; total used 12.23 GPU-h); starting 0.6B eval queue on GPU 1
+- 2026-12-08 18:18  train-0p6b-s3-b2 finished (rc 0, 1.725 GPU-h; total used 13.95 GPU-h); all 0.6B trainings done; starting 0.6B B2 eval + parity + 1.7B P-SFT on GPU 0
+- 2026-12-09 05:32  Resuming after server restart (14.998/24.0 GPU-h used; all 0.6B trainings + e-final/e-s2/b2-final evals done); launching GPU 0 (0.6B B2 parity + 1.7B P-SFT + 1.7B psft-PTQ/MNLI) and GPU 1 (remaining 0.6B/1.7B general evals)
+- 2026-12-09 05:40  parity-0p6b-b2-final PASSED bit-identical (max_abs_logit_diff=0.0, 0.043 GPU-h); train-1p7b-psft OOM at micro-batch 32 (0.081 GPU-h, see reports/remote_issue_2.md); relaunching with --micro-batch 16 (same global batch 32)
+- 2026-12-09 07:52  GPU 0 queue finished (rc 0): train-1p7b-psft-mb16 (2.086h), eval-1p7b-psft-mnli, ptq-1p7b-ptq0/1-psft + MNLI evals; total used 19.59/24.0 GPU-h
+- 2026-12-09 08:05  All 0.6B & 1.7B evals, parity-1p7b-ptq0-p, and export-0p6b-b2 done (rc 0, total used 19.88/24.0 GPU-h); launching E2 efficiency grid on card 0 with card 1 idle
+- 2026-12-09 08:14  All remote experiments finished: verify_results PASSED (727 present, 20 NA, 0 problems, 0 missing required), archive artifacts_20261209_0813.tar.gz built; total 19.997/24.0 GPU-h used

@@ -1,0 +1,9 @@
+# Fixed before the first result (SPEC 7.2). Do not change after the freeze without a logged amendment.
+bootstrap_B: 10000
+interval_level: 0.95
+seed: 20261207
+# SCENARIOS definitions (proposals, user confirms at P0.7): accuracy as a fraction, 0.01 = 1 point
+floor_accuracy: 0.01          # differences under 1 point are not ranked
+equivalence_margin_accuracy: 0.01
+equivalence_margin_log_ppl: 0.01
+optimisation_matched_rel: 0.05

@@ -1,0 +1,35 @@
+# Recipe values with their sources (SPEC section 5). Each entry: {value, source}. A source starting with UNSOURCED blocks the stage;
+# a source starting with `proposal` runs only with allow_proposals (pilot). `decided DM-13` marks a recommended default chosen by the agent under the
+# user's delegation; it is not a paper value, is printed in every run's metadata, and the user may overrule it at WG3.
+# paper = arXiv 2510.13998v1 PDF page numbers; PAPER_TRACE.md has the rows.
+stage3_common:
+  tau:               {value: 5.0,   source: "paper p.6 (temperature for logits distillation)"}
+  lam:               {value: 10.0,  source: "paper p.6 (classification lambda)"}
+  gamma:             {value: 100000.0, source: "paper p.6 (classification gamma)"}
+  alpha:             {value: 1.0,   source: "paper p.6 (alpha_i = 1.0)"}
+  global_batch:      {value: 32,    source: "paper p.6 (batch size 32)"}
+  max_len:           {value: 512,   source: "paper p.6 (max training sequence length 512)"}
+  relation_layer:    {value: 27,    source: "decided DM-13 (recommended default, no paper value): last of 28 layers; paper p.9 says later layers distil better but gives no index (O-7)"}
+  split_heads:       {value: 8,     source: "decided DM-13 (recommended default, no paper value): = number of KV heads so K and V are not repeated; paper does not give split_heads (O-7)"}
+  relation_temperature: {value: 5.0, source: "decided DM-13 (recommended default, no paper value): Algorithm 1 uses an undefined `temperature`; DM-13 picks tau = 5.0 (the paper's only temperature) because at 1.0 the relation term is ~290x the CE at step 0 and gradient clipping would make it the whole objective (DM-10); chosen from loss magnitudes, not from any accuracy"}
+  epochs:            {value: 2,     source: "decided DM-13 (recommended default, no paper value): GLUE convention is 3; DM-13 uses 2 to stay inside the budget (DM-12); same for every arm; the paper does not report epochs (O-6)"}
+  lr:                {value: 2.0e-5, source: "decided DM-13 (recommended default, no paper value): GLUE fine-tuning convention for 16-bit; paper searched lr greedily and does not report it (O-6)"}
+  weight_decay:      {value: 0.01,  source: "decided DM-13 (recommended default, no paper value)"}
+  warmup_ratio:      {value: 0.06,  source: "decided DM-13 (recommended default, no paper value)"}
+  schedule:          {value: linear, source: "decided DM-13 (recommended default, no paper value)"}
+  grad_clip:         {value: 1.0,   source: "decided DM-13 (recommended default, no paper value)"}
+  betas:             {value: [0.9, 0.999], source: "library default AdamW"}
+  eps:               {value: 1.0e-8, source: "library default AdamW"}
+  seed:              {value: 20261207, source: "D-05, our choice"}
+stage2:
+  seq_len:           {value: 512,   source: "paper p.6 gives 512 for training sequences; Stage 2 length not stated, same value used"}
+  global_batch:      {value: 64,    source: "decided DM-13 (recommended default, no paper value): sequences of 512 = 32k tokens per step; paper gives none for Stage 2 (O-6)"}
+  lr:                {value: 2.0e-5, source: "decided DM-13 (recommended default, no paper value): same as Stage 3; paper gives none for Stage 2 (O-6)"}
+  weight_decay:      {value: 0.1,   source: "decided DM-13 (recommended default, no paper value)"}
+  warmup_ratio:      {value: 0.03,  source: "decided DM-13 (recommended default, no paper value)"}
+  schedule:          {value: cosine, source: "decided DM-13 (recommended default, no paper value)"}
+  min_ratio:         {value: 0.1,   source: "decided DM-13 (recommended default, no paper value)"}
+  grad_clip:         {value: 1.0,   source: "decided DM-13 (recommended default, no paper value)"}
+  betas:             {value: [0.9, 0.95], source: "decided DM-13 (recommended default, no paper value)"}
+  eps:               {value: 1.0e-8, source: "library default AdamW"}
+  seed:              {value: 20261207, source: "D-05, our choice"}

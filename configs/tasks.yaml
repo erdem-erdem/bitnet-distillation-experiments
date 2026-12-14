@@ -1,0 +1,18 @@
+# Zero-shot suite through lm_eval (harness version logged by the wrapper). num_fewshot 0 for every task.
+# expected_n: item counts observed on 2026-12-07 from the installed harness (eval_docs of each task); asserted by the wrapper.
+harness_min: "0.4.13"
+num_fewshot: 0
+tasks:
+  hellaswag:      {lm_eval: hellaswag,      metric: acc_norm,  chance: 0.25, expected_n: 10042}
+  arc-e:          {lm_eval: arc_easy,       metric: acc_norm,  chance: 0.25, expected_n: 2376}
+  piqa:           {lm_eval: piqa,           metric: acc_norm,  chance: 0.50, expected_n: 1838}
+  winogrande:     {lm_eval: winogrande,     metric: acc,       chance: 0.50, expected_n: 1267}
+  lambada:        {lm_eval: lambada_openai, metric: acc,       chance: 0.00, expected_n: 5153}
+  mmlu:           {lm_eval: mmlu,           metric: acc,       chance: 0.25, expected_n: 14042}
+perplexity:
+  window: 512                 # = training sequence length, non-overlapping windows, no BOS
+  wt2: {dataset: wikitext, config: wikitext-2-raw-v1, split: test}
+  c4:  {dataset: c4, file: en/c4-validation.00000-of-00008.json.gz, documents: 600}
+mnli:
+  validation: [validation_matched, validation_mismatched]
+  expected_n: {validation_matched: 9815, validation_mismatched: 9832, train: 392702}   # GLUE card values; asserted on first load

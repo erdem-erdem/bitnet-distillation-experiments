@@ -1,0 +1,16 @@
+# Timing protocol (SPEC 7.6). Same for K0 and K2.
+eager: true                 # no CUDA graphs, no torch.compile, for both paths
+cache: dynamic              # HF DynamicCache for both paths
+precision: bf16
+gen_tokens: 64
+warmup_runs: 2
+repeats: 3
+order: abba
+grid:
+  batch: [1, 8, 64]
+  context: [512, 2048, 8192]      # a cell that does not fit is recorded NA with the reason
+idle_baseline_seconds: 10
+parity:
+  windows: 32
+  window_length: 128
+  margin: 1.0e-3
